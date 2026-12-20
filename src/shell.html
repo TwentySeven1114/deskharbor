@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7ee">
+<meta name="description" content="A pixel harbor that grows as you work. A Windows desktop companion with a daily replay and GIF export.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/png;base64,ICON_B64">
+<title>DeskHarbor · 摸鱼小镇</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<div id="window" hidden>
+<div id="grip"><img class="logo" alt="" src="data:image/png;base64,ICON_B64"><strong id="widgetTitle" data-zh="摸鱼小镇">DeskHarbor</strong><span id="miniTime"></span></div>
+<button id="pauseMini"></button><button id="pin"></button><button id="resize"></button><button id="tray"></button><button id="quit"></button>
+</div>
+<div id="shell">
+<header>
+<div class="brand"><img class="logo" alt="" src="data:image/png;base64,ICON_B64"><strong>DeskHarbor</strong><span data-zh="摸鱼小镇">Pixel town</span></div>
+<nav><button id="help" data-zh="玩法">Guide</button><button id="language" data-zh="EN">中文</button>
+<a id="github" href="https://github.com/TwentySeven1114/deskharbor" target="_blank" rel="noreferrer"><i data-i="star"></i><span>GitHub</span></a>
+<a class="accent" id="win" href="https://github.com/TwentySeven1114/deskharbor/releases/latest/download/DeskHarbor-Windows-x64.zip"><i data-i="down"></i><span data-zh="下载 Windows 版">Get for Windows</span></a>
+<button id="compactBtn" hidden data-zh="桌面小窗">Mini mode</button></nav>
+</header>
+<main>
+<section class="summary">
+<div><div class="heading"><span class="pill" id="badge"></span><span id="dayName"></span></div>
+<h1 id="headline"></h1></div>
+<div class="actions">
+<button class="soft" id="tour"><i data-i="book"></i><span data-zh="建设图鉴">Town guide</span></button>
+<label class="soft" id="days"><i data-i="date"></i><select id="day" aria-label="Day"></select></label>
+</div>
+</section>
+<section class="card">
+<div id="stage"><canvas id="scene" width="480" height="240" aria-label="Animated pixel art harbor"></canvas>
+<button id="cat" aria-label="Fish with the cat"></button><span id="meow" hidden></span>
+</div>
+<div id="miniFoot" hidden><span id="miniState"></span><div class="meter"><b id="tinyBar"></b></div><span id="miniNext"></span></div>
+<div class="deck">
+<div class="controls">
+<button class="play" id="play"></button>
+<div class="transport"><div class="heading"><b id="clock"></b><span id="position"></span></div>
+<div class="track"><div class="ticks" id="ticks"></div><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Replay position"></div></div>
+<button class="plain" id="rewind"><i data-i="rewind"></i><span data-zh="重播">Replay</span></button>
+<button class="accent" id="gif"><i data-i="export"></i><span data-zh="导出 GIF">Export GIF</span></button>
+</div>
+<div class="stats"><div><small data-zh="活跃时间">Active time</small><strong id="duration"></strong></div>
+<div><small data-zh="建设进度">Built</small><strong id="count"></strong></div>
+<div class="next"><div class="heading"><small id="nextLabel"></small><b id="remaining"></b></div><div class="meter"><b id="bar"></b></div></div></div>
+</div>
+</section>
+<div id="bottom"><p id="notice"></p><div class="heading"><button id="pause" class="soft" hidden></button><button class="soft" id="today"></button></div></div>
+</main>
+</div>
+<dialog id="dialog"><div class="heading"><h2 id="title"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div id="status" role="status" hidden></div>
+<script>/* SCRIPT */</script>
+</body></html>

@@ -1,0 +1,20 @@
+DeskHarbor · 摸鱼小镇
+
+解压整个文件夹，双击 DeskHarbor.exe。请保留旁边的 DLL。
+需要 Windows 10/11 x64、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。
+拖动小镇移动位置，右上角可暂停、置顶、展开、收起至托盘、退出。
+累计 10 秒活跃时间开咖啡馆，100 秒通车。点码头的橘猫抛竿。
+每秒仅比较当前会话的上次输入时间，键盘和鼠标都算。不会读取按键内容。
+每天独立建设，按分钟保存活跃秒数，最多 30 个有记录的日期。
+数据保存在 %LOCALAPPDATA%\DeskHarbor。展开面板，在“玩法”中可以清空进度。
+
+Extract the entire folder and open DeskHarbor.exe with the DLLs alongside it.
+Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
+Drag to move. Use the top bar to pause, pin, expand, hide to the tray or quit.
+Your café opens after 10 active seconds. The train runs after 100. Tap the cat to fish.
+DeskHarbor compares the last session input timestamp once a second.
+Mouse and keyboard activity count. It never reads typed characters.
+Up to 30 active dates are saved in minute buckets at %LOCALAPPDATA%\DeskHarbor.
+Open Guide in the dashboard to erase activity and catches.
+
+https://github.com/TwentySeven1114/deskharbor

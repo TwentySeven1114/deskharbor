@@ -1,0 +1,61 @@
+name: Test DeskHarbor
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    name: Browser and timeline (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      HARBOR_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build && git diff --exit-code docs/index.html
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/browser.py
+  windows:
+    name: Windows x64 desktop
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: ./windows/build.ps1
+      - name: Unpack release and run the isolated self-test
+        shell: pwsh
+        run: |
+          Expand-Archive artifacts/DeskHarbor-Windows-x64.zip -DestinationPath artifacts/check
+          $app = Start-Process -FilePath ./artifacts/check/DeskHarbor/DeskHarbor.exe -ArgumentList '--self-test' -WindowStyle Hidden -PassThru
+          if (!$app.WaitForExit(90000)) { throw 'Desktop test timed out.' }
+          if ($app.ExitCode -ne 0) {
+            Get-ChildItem $env:TEMP -Directory -Filter 'DeskHarbor-test-*' | ForEach-Object {
+              Get-Content "$($_.FullName)/error.txt" -ErrorAction SilentlyContinue
+            }
+            throw 'Desktop self-test failed.'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeskHarbor-Windows-x64
+          path: artifacts/DeskHarbor-Windows-x64.zip

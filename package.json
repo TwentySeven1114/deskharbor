@@ -1,0 +1,10 @@
+{
+  "name": "deskharbor",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type":"module",
+  "scripts": {"build":"node build.mjs","test":"node --test tests/*.test.mjs"},
+  "dependencies":{"gifenc":"1.0.3"},
+  "devDependencies":{"esbuild":"0.25.9"}
+}
