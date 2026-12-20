@@ -22,7 +22,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     page.set_default_timeout(8000)
     page.goto(url+'#en')
     page.wait_for_selector('#headline')
-    requests.clear()
+    # A hosted run loads the document now and once more for the persistence check.
+    expected_requests = [url.split('#')[0]] * 2 if url.startswith('http') else []
     assert page.inner_text('#badge')=='Sample day'
     page.click('#play')
     page.locator('#scrub').focus()
@@ -74,7 +75,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
     page.click('#help')
     page.locator('#content button').click()
     assert seconds()==0
-    assert not requests,requests
+    assert requests==expected_requests,requests
     assert not errors,errors
     print('Active input, idle, pause, reload, erasure and network checks passed.')
     browser.close()
